@@ -6,8 +6,26 @@ NaijaServices is a Nigerian services and accommodation marketplace. This reposit
 
 - Next.js App Router, React, and TypeScript
 - Tailwind CSS and Lucide icons
-- Prisma ORM with PostgreSQL (Neon-ready)
+- Prisma ORM with PostgreSQL and Neon’s serverless adapter
 - Zod for request and form validation as application features are added
+
+## How the app works
+
+The current app is the first marketplace phase, so it provides a branded homepage and a working service-category directory—not provider accounts or live job matching yet.
+
+1. The homepage (`src/app/page.tsx`) presents the service categories, launch cities, marketplace steps, and accommodation/provider phase notices. The search form submits with `GET` to `/services`, using `query` and `location` URL parameters.
+2. The directory (`src/app/services/page.tsx`) reads those parameters on the server. It filters the service taxonomy by the search term and displays the selected launch city. Since providers have not been onboarded yet, results are category discovery—not claims that providers are available in that city.
+3. Category and city definitions live in `src/lib/catalog.ts`. Category cards link back to the directory with a prefilled search term. This shared catalogue is also used by the development seed.
+4. `prisma/schema.prisma` defines the initial lookup tables: service categories, states, and cities. `prisma/seed.ts` upserts the catalogue as development data. The directory currently reads the shared catalogue in code; connecting its results to persisted records is part of the later marketplace phase.
+5. `src/lib/db.ts` creates a reusable Prisma client with the Neon adapter and the pooled `DATABASE_URL`. `prisma.config.ts` uses `DIRECT_URL` for Prisma CLI operations such as schema validation and database setup. Both values are supplied through `.env`; credentials are never included in the repository.
+
+### Project layout
+
+- `src/app/` — homepage, directory route, global styles, metadata, and icon
+- `src/components/` — reusable brand, navigation, footer, and category-card UI
+- `src/lib/` — shared category/location catalogue and database client
+- `prisma/` — initial PostgreSQL schema and development seed
+- `public/` — local brand mark and homepage illustration
 
 ## Requirements
 
@@ -24,7 +42,7 @@ npm.cmd install
 Copy-Item .env.example .env
 ```
 
-Set `DATABASE_URL` in `.env` to a Neon PostgreSQL connection string. Keep `.env` private; it is ignored by Git. Then generate and validate the Prisma client:
+Set `DATABASE_URL` in `.env` to Neon’s pooled PostgreSQL connection string and `DIRECT_URL` to its direct connection string. The application uses the pooled URL; Prisma CLI commands use the direct URL. Keep `.env` private; it is ignored by Git. Then generate and validate the Prisma client:
 
 ```powershell
 npm.cmd run db:generate
@@ -46,7 +64,7 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-The production build does not require database credentials. Database commands do require a valid `DATABASE_URL`.
+The production build does not require database credentials. Prisma CLI commands require both `DATABASE_URL` and `DIRECT_URL`; database operations additionally require a reachable database.
 
 ## Phase 1 scope
 

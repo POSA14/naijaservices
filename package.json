@@ -17,6 +17,8 @@
     "db:seed": "prisma db seed"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@prisma/adapter-neon": "^6.19.0",
     "@prisma/client": "^6.16.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -32,6 +34,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^16.4.7",
     "eslint": "^9.39.0",
     "eslint-config-next": "16.5.1",
     "prisma": "^6.16.0",

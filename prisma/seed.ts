@@ -1,7 +1,5 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../src/lib/db";
 import { serviceCategories, serviceLocations } from "../src/lib/catalog";
-
-const prisma = new PrismaClient();
 
 async function main() {
   for (const category of serviceCategories) {
