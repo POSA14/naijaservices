@@ -48,7 +48,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="page-shell flex flex-col gap-2 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} NaijaServices. Made for Nigeria.</span>
+          <span>© NaijaServices. Made for Nigeria.</span>
           <span>Find Services. Hire Professionals. Get Things Done.</span>
         </div>
       </div>
