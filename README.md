@@ -6,7 +6,7 @@ NaijaServices is a Nigerian services and accommodation marketplace. This reposit
 
 - Next.js App Router, React, and TypeScript
 - Tailwind CSS and Lucide icons
-- Prisma ORM with PostgreSQL and Neon’s serverless adapter
+- Prisma ORM with Supabase PostgreSQL and Prisma’s PostgreSQL driver adapter
 - Zod for request and form validation as application features are added
 
 ## How the app works
@@ -17,7 +17,7 @@ The current app is the first marketplace phase, so it provides a branded homepag
 2. The directory (`src/app/services/page.tsx`) reads those parameters on the server. It filters the service taxonomy by the search term and displays the selected launch city. Since providers have not been onboarded yet, results show categories only. They do not claim that providers are available in that city.
 3. Category and city definitions live in `src/lib/catalog.ts`. Category cards link back to the directory with a prefilled search term. This shared catalogue is also used by the development seed.
 4. `prisma/schema.prisma` defines the initial lookup tables: service categories, states, and cities. `prisma/seed.ts` upserts the catalogue as development data. The directory currently reads the shared catalogue in code; connecting its results to persisted records is part of the later marketplace phase.
-5. `src/lib/db.ts` creates a reusable Prisma client with the Neon adapter and the pooled `DATABASE_URL`. `prisma.config.ts` uses `DIRECT_URL` for Prisma CLI operations such as schema validation and database setup. Both values are supplied through `.env`; credentials are never included in the repository.
+5. `src/lib/db.ts` creates a reusable Prisma client with `@prisma/adapter-pg` and the Supabase transaction-pooler `DATABASE_URL`. `prisma.config.ts` uses `DIRECT_URL` for Prisma CLI operations such as schema validation and database setup. Both values are supplied through `.env`; credentials are never included in the repository.
 
 ### Project layout
 
@@ -42,7 +42,12 @@ npm.cmd install
 Copy-Item .env.example .env
 ```
 
-Set `DATABASE_URL` in `.env` to Neon’s pooled PostgreSQL connection string and `DIRECT_URL` to its direct connection string. The application uses the pooled URL; Prisma CLI commands use the direct URL. Keep `.env` private; it is ignored by Git. Then generate and validate the Prisma client:
+Create a Supabase project, then open **Connect** in its dashboard and copy the pooler connection strings:
+
+- Set `DATABASE_URL` to the **Transaction pooler** URL (port `6543`) for the app. Add `?pgbouncer=true` if it is not already present.
+- Set `DIRECT_URL` to the **Session pooler** URL (port `5432`) for Prisma CLI operations. A direct database URL can be used instead when your network supports it.
+
+Replace the placeholders in `.env` with the values from Supabase. URL-encode any special characters in the database password. Keep `.env` private; it is ignored by Git. Then generate and validate the Prisma client:
 
 ```powershell
 npm.cmd run db:generate
@@ -64,7 +69,7 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-The production build does not require database credentials. Prisma CLI commands require both `DATABASE_URL` and `DIRECT_URL`; database operations additionally require a reachable database.
+The production build does not require database credentials. Prisma CLI commands require the configured `DIRECT_URL`; database operations additionally require a reachable Supabase database. The schema remains PostgreSQL-compatible and does not depend on Supabase-specific database features.
 
 ## Phase 1 scope
 
