@@ -49,6 +49,10 @@ Create a Supabase project, then open **Connect** in its dashboard and copy the p
 
 Replace the placeholders in `.env` with the values from Supabase. URL-encode any special characters in the database password. Keep `.env` private; it is ignored by Git. Then generate and validate the Prisma client:
 
+For a fresh Supabase database, open **SQL Editor**, paste the contents of [`prisma/supabase-setup.sql`](prisma/supabase-setup.sql), and run it once. It creates the current Prisma tables, indexes, foreign key, development categories and launch locations, and enables row-level security so public API keys cannot read these tables. The current app accesses the database through server-side Prisma. Do not run this setup script on a database that already has these tables; use Prisma migrations for later schema changes.
+
+The supplied Supabase project URL and API keys are stored in the ignored `.env.local`. `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and the legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` are client-safe. `SUPABASE_SECRET_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are server-only; never expose them through client components or public endpoints. The API keys do not provide the PostgreSQL password, so `DATABASE_URL` and `DIRECT_URL` still need the database connection strings from Supabase **Connect** before Prisma can connect.
+
 ```powershell
 npm.cmd run db:generate
 npm.cmd run db:validate
