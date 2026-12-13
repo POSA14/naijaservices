@@ -43,6 +43,21 @@ CREATE TABLE "City" (
     CONSTRAINT "City_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "ProviderApplication" (
+    "id" TEXT NOT NULL,
+    "fullName" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "category" TEXT NOT NULL,
+    "city" TEXT NOT NULL,
+    "experience" TEXT,
+    "status" TEXT NOT NULL DEFAULT 'PENDING',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "ProviderApplication_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "ServiceCategory_slug_key" ON "ServiceCategory"("slug");
 
@@ -57,6 +72,8 @@ CREATE INDEX "City_name_idx" ON "City"("name");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "City_stateId_slug_key" ON "City"("stateId", "slug");
+CREATE INDEX "ProviderApplication_createdAt_idx" ON "ProviderApplication"("createdAt");
+CREATE INDEX "ProviderApplication_status_createdAt_idx" ON "ProviderApplication"("status", "createdAt");
 
 -- AddForeignKey
 ALTER TABLE "City" ADD CONSTRAINT "City_stateId_fkey" FOREIGN KEY ("stateId") REFERENCES "State"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -115,5 +132,6 @@ ON CONFLICT ("stateId", "slug") DO UPDATE SET
 ALTER TABLE "ServiceCategory" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "State" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "City" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ProviderApplication" ENABLE ROW LEVEL SECURITY;
 
 COMMIT;

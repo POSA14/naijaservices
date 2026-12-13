@@ -268,15 +268,15 @@ export default function Home() {
                     Good work deserves to be found.
                   </h2>
                   <p className="mt-3 text-sm leading-6 text-slate-300 sm:text-base">
-                    Provider profiles and onboarding are next in our build.
-                    There are no featured provider listings yet.
+                    We’re welcoming local professionals ahead of launch. Share
+                    your details and we’ll keep you updated as onboarding opens.
                   </p>
                 </div>
                 <Link
-                  href="/services"
+                  href="/providers/join"
                   className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:bg-emerald-50"
                 >
-                  Explore launch categories
+                  Join as a provider
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>

@@ -42,3 +42,18 @@ model City {
   @@unique([stateId, slug])
   @@index([name])
 }
+
+model ProviderApplication {
+  id         String   @id @default(cuid())
+  fullName   String
+  email      String
+  phone      String
+  category   String
+  city       String
+  experience String?
+  status     String   @default("PENDING")
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+}

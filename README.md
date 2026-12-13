@@ -16,7 +16,7 @@ The current app is the first marketplace phase, so it provides a branded homepag
 1. The homepage (`src/app/page.tsx`) presents the service categories, launch cities, marketplace steps, and accommodation/provider phase notices. The search form submits with `GET` to `/services`, using `query` and `location` URL parameters.
 2. The directory (`src/app/services/page.tsx`) reads those parameters on the server. It filters the service taxonomy by the search term and displays the selected launch city. Since providers have not been onboarded yet, results show categories only. They do not claim that providers are available in that city.
 3. Category and city definitions live in `src/lib/catalog.ts`. Category cards link back to the directory with a prefilled search term. This shared catalogue is also used by the development seed.
-4. `prisma/schema.prisma` defines the initial lookup tables: service categories, states, and cities. `prisma/seed.ts` upserts the catalogue as development data. The directory currently reads the shared catalogue in code; connecting its results to persisted records is part of the later marketplace phase.
+4. `prisma/schema.prisma` defines the lookup tables and provider interest applications. `prisma/seed.ts` upserts the catalogue as development data. The directory currently reads the shared catalogue in code; connecting its results to persisted records is part of the later marketplace phase.
 5. `src/lib/db.ts` creates a reusable Prisma client with `@prisma/adapter-pg` and the Supabase transaction-pooler `DATABASE_URL`. `prisma.config.ts` uses `DIRECT_URL` for Prisma CLI operations such as schema validation and database setup. Both values are supplied through `.env`; credentials are never included in the repository.
 
 ### Project layout
@@ -49,7 +49,9 @@ Create a Supabase project, then open **Connect** in its dashboard and copy the p
 
 Replace the placeholders in `.env` with the values from Supabase. URL-encode any special characters in the database password. Keep `.env` private; it is ignored by Git. Then generate and validate the Prisma client:
 
-For a fresh Supabase database, open **SQL Editor**, paste the contents of [`prisma/supabase-setup.sql`](prisma/supabase-setup.sql), and run it once. It creates the current Prisma tables, indexes, foreign key, development categories and launch locations, and enables row-level security so public API keys cannot read these tables. The current app accesses the database through server-side Prisma. Do not run this setup script on a database that already has these tables; use Prisma migrations for later schema changes.
+For a fresh Supabase database, open **SQL Editor**, paste the contents of [`prisma/supabase-setup.sql`](prisma/supabase-setup.sql), and run it once. It creates the current Prisma tables, indexes, foreign key, development categories and launch locations, and enables row-level security so public API keys cannot read these tables. The current app accesses the database through server-side Prisma. Do not run this setup script on a database that already has these tables.
+
+The provider interest form stores applications in the `ProviderApplication` table. If you already set up the earlier schema, update it with `npm.cmd run db:push` after configuring `DIRECT_URL`, or run [`prisma/provider-application-migration.sql`](prisma/provider-application-migration.sql) in the Supabase SQL Editor. Provider submissions require a working `DATABASE_URL` and an updated database schema.
 
 The supplied Supabase project URL and API keys are stored in the ignored `.env.local`. `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and the legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` are client-safe. `SUPABASE_SECRET_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are server-only; never expose them through client components or public endpoints. The API keys do not provide the PostgreSQL password, so `DATABASE_URL` and `DIRECT_URL` still need the database connection strings from Supabase **Connect** before Prisma can connect.
 
@@ -82,4 +84,4 @@ The production build does not require database credentials. Prisma CLI commands 
 - Prisma schema, reusable client, and explicitly development-oriented seed data
 - Environment-variable template for future integrations
 
-Customer/provider accounts, live listings, bookings, payments, and administration are subsequent phases and are not represented as working features yet.
+Provider accounts, live listings, bookings, payments, and administration are subsequent phases. The current provider form registers interest only; it does not create an account or publish a listing.

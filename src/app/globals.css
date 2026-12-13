@@ -42,6 +42,24 @@ select {
   font: inherit;
 }
 
+.form-field {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: #fff;
+  padding: 0.75rem 0.875rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-field::placeholder { color: #98a2b3; font-weight: 400; }
+.form-field:focus-visible {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgb(12 155 112 / 14%);
+}
+
 ::selection {
   background: #c8f1e4;
   color: #10243a;

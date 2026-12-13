@@ -25,7 +25,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <Link
-          href="/#provider"
+          href="/providers/join"
           className="hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800 sm:inline-flex"
         >
           Join as a provider
@@ -49,7 +49,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              href="/#provider"
+              href="/providers/join"
               className="rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white"
             >
               Join as a provider

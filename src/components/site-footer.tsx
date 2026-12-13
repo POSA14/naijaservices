@@ -38,10 +38,10 @@ export function SiteFooter() {
             a simple way for Nigerian professionals to join.
           </p>
           <Link
-            href="/services"
+            href="/providers/join"
             className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-300 hover:text-white"
           >
-            Explore the directory
+            Join the provider waitlist
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
